@@ -1,0 +1,218 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Backend API",
+    "description": "API documentation for the Fluw Backend",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000",
+      "description": "Local server"
+    }
+  ],
+  "tags": [
+    { "name": "Admin", "description": "Admin platform authentication" },
+    { "name": "Packages", "description": "Standard service packages" },
+    { "name": "Digital Assistant", "description": "Digital Assistant packages" },
+    { "name": "Custom Packages", "description": "Customizable granular services" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/api/admin/login": {
+      "post": {
+        "tags": ["Admin"],
+        "summary": "Admin Login",
+        "description": "Authenticates an admin and returns a JWT token.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "admin_email": {
+                    "type": "string",
+                    "example": "admin@fluw.com"
+                  },
+                  "admin_password": {
+                    "type": "string",
+                    "example": "admin123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Successful login" },
+          "401": { "description": "Invalid credentials" }
+        }
+      }
+    },
+    "/api/packages": {
+      "get": {
+        "tags": ["Packages"],
+        "summary": "Retrieve standard packages",
+        "responses": {
+          "200": { "description": "A JSON array containing package list" }
+        }
+      },
+      "post": {
+        "tags": ["Packages"],
+        "summary": "Create new standard package",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": {
+          "200": { "description": "Package created successfully" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/packages/{id}": {
+      "put": {
+        "tags": ["Packages"],
+        "summary": "Update package details",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": {
+          "200": { "description": "Package modified successfully" },
+          "401": { "description": "Unauthorized" }
+        }
+      },
+      "delete": {
+        "tags": ["Packages"],
+        "summary": "Delete standard package",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Package deleted successfully" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/digital_assistant": {
+      "get": {
+        "tags": ["Digital Assistant"],
+        "summary": "Retrieve digital assistant packages",
+        "responses": {
+          "200": { "description": "A JSON array of digital assistant plans" }
+        }
+      },
+      "post": {
+        "tags": ["Digital Assistant"],
+        "summary": "Create new digital assistant plan",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": {
+          "200": { "description": "Plan created successfully" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/digital_assistant/{id}": {
+      "put": {
+        "tags": ["Digital Assistant"],
+        "summary": "Update digital assistant plan",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": {
+          "200": { "description": "Plan modified successfully" },
+          "401": { "description": "Unauthorized" }
+        }
+      },
+      "delete": {
+        "tags": ["Digital Assistant"],
+        "summary": "Delete digital assistant plan",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Plan deleted successfully" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/custom_packages": {
+      "get": {
+        "tags": ["Custom Packages"],
+        "summary": "Retrieve custom packages",
+        "responses": {
+          "200": { "description": "A JSON array of custom packages" }
+        }
+      },
+      "post": {
+        "tags": ["Custom Packages"],
+        "summary": "Create new custom package category",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": {
+          "200": { "description": "Category created successfully" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/custom_packages/{id}": {
+      "put": {
+        "tags": ["Custom Packages"],
+        "summary": "Update custom package category",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object" } } }
+        },
+        "responses": {
+          "200": { "description": "Category modified successfully" },
+          "401": { "description": "Unauthorized" }
+        }
+      },
+      "delete": {
+        "tags": ["Custom Packages"],
+        "summary": "Delete custom package category",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "in": "path", "name": "id", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Category deleted successfully" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    }
+  }
+}
